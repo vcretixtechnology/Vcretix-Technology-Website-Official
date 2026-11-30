@@ -1,0 +1,122 @@
+[
+  {
+    "id": "beast-gym",
+    "name": "Beast Gym & Fitness",
+    "type": "Client project",
+    "category": "Fitness",
+    "url": "https://suryahfitwellandpharma.pages.dev/beast-gym",
+    "description": "A bold, high-contrast website for a Neelankarai gym brings its training floor online. Visitors can compare programmes, look inside the facility and ask about a membership through WhatsApp.",
+    "highlights": [
+      "Programme guides for CrossFit, strength training, personal coaching and Zumba",
+      "Facility gallery and membership options",
+      "WhatsApp enquiries for memberships and visits"
+    ],
+    "available": true,
+    "verifiedOn": "2026-11-28",
+    "desktop": "assets/images/portfolio/desktop/beast-gym.png",
+    "mobile": "assets/images/portfolio/mobile/beast-gym.png",
+    "thumbnail": "assets/images/portfolio/optimized/beast-gym-960.webp",
+    "srcset": "assets/images/portfolio/optimized/beast-gym-640.webp 640w, assets/images/portfolio/optimized/beast-gym-960.webp 960w, assets/images/portfolio/optimized/beast-gym-1280.webp 1280w, assets/images/portfolio/optimized/beast-gym-1920.webp 1920w, assets/images/portfolio/optimized/beast-gym-2560.webp 2560w",
+    "mobilePreview": "assets/images/portfolio/optimized/beast-gym-mobile-780.webp"
+  },
+  {
+    "id": "suryah-medicals",
+    "name": "Suryah Medicals",
+    "type": "Client project",
+    "category": "Healthcare",
+    "url": "https://suryahfitwellandpharma.pages.dev/",
+    "description": "A neighbourhood pharmacy storefront makes medicine, mother-and-baby care and sports nutrition easy to browse. Customers can build an order and continue the conversation with the pharmacy on WhatsApp.",
+    "highlights": [
+      "Product categories and a shopping cart",
+      "Prescription enquiry and WhatsApp ordering",
+      "Local delivery information and store directions"
+    ],
+    "available": true,
+    "verifiedOn": "2026-11-28",
+    "desktop": "assets/images/portfolio/desktop/suryah-medicals.png",
+    "mobile": "assets/images/portfolio/mobile/suryah-medicals.png",
+    "thumbnail": "assets/images/portfolio/optimized/suryah-medicals-960.webp",
+    "srcset": "assets/images/portfolio/optimized/suryah-medicals-640.webp 640w, assets/images/portfolio/optimized/suryah-medicals-960.webp 960w, assets/images/portfolio/optimized/suryah-medicals-1280.webp 1280w, assets/images/portfolio/optimized/suryah-medicals-1920.webp 1920w, assets/images/portfolio/optimized/suryah-medicals-2560.webp 2560w",
+    "mobilePreview": "assets/images/portfolio/optimized/suryah-medicals-mobile-780.webp"
+  },
+  {
+    "id": "berserk-gym",
+    "name": "Berserk Gym",
+    "type": "Demo project",
+    "category": "Fitness",
+    "url": "https://sabee16.github.io/br/",
+    "description": "A red-and-black gym concept for Palavakkam pairs punchy display type with a short route from training facilities to membership plans and visit information.",
+    "highlights": [
+      "Membership plan comparison",
+      "Training facility highlights",
+      "Location details and map directions"
+    ],
+    "available": true,
+    "verifiedOn": "2026-11-28",
+    "desktop": "assets/images/portfolio/desktop/berserk-gym.png",
+    "mobile": "assets/images/portfolio/mobile/berserk-gym.png",
+    "thumbnail": "assets/images/portfolio/optimized/berserk-gym-960.webp",
+    "srcset": "assets/images/portfolio/optimized/berserk-gym-640.webp 640w, assets/images/portfolio/optimized/berserk-gym-960.webp 960w, assets/images/portfolio/optimized/berserk-gym-1280.webp 1280w, assets/images/portfolio/optimized/berserk-gym-1920.webp 1920w, assets/images/portfolio/optimized/berserk-gym-2560.webp 2560w",
+    "mobilePreview": "assets/images/portfolio/optimized/berserk-gym-mobile-780.webp"
+  },
+  {
+    "id": "primefit-studio",
+    "name": "PrimeFit Studio",
+    "type": "Demo project",
+    "category": "Fitness",
+    "url": "https://sabee16.github.io/fit/",
+    "description": "A video-led fitness studio concept introduces functional training, bootcamp and transformation programmes. Its single-page layout connects the facilities, fitness articles and enquiry form.",
+    "highlights": [
+      "Programme and facility sections",
+      "Fitness article previews",
+      "Service-specific enquiry form"
+    ],
+    "available": true,
+    "verifiedOn": "2026-11-28",
+    "desktop": "assets/images/portfolio/desktop/primefit-studio.png",
+    "mobile": "assets/images/portfolio/mobile/primefit-studio.png",
+    "thumbnail": "assets/images/portfolio/optimized/primefit-studio-960.webp",
+    "srcset": "assets/images/portfolio/optimized/primefit-studio-640.webp 640w, assets/images/portfolio/optimized/primefit-studio-960.webp 960w, assets/images/portfolio/optimized/primefit-studio-1280.webp 1280w, assets/images/portfolio/optimized/primefit-studio-1920.webp 1920w, assets/images/portfolio/optimized/primefit-studio-2560.webp 2560w",
+    "mobilePreview": "assets/images/portfolio/optimized/primefit-studio-mobile-780.webp"
+  },
+  {
+    "id": "a-modern-salon",
+    "name": "A Modern Salon",
+    "type": "Demo project",
+    "category": "Beauty & wellness",
+    "url": "https://elegant-piroshki-40f11c.netlify.app/",
+    "description": "Warm blush tones and editorial serif lettering frame a salon concept. Visitors can explore hair, skin, nail and bridal services, tour the interiors and fill out a booking request.",
+    "highlights": [
+      "Service and package overviews",
+      "Salon interior gallery",
+      "Appointment request form"
+    ],
+    "available": true,
+    "verifiedOn": "2026-11-28",
+    "desktop": "assets/images/portfolio/desktop/a-modern-salon.png",
+    "mobile": "assets/images/portfolio/mobile/a-modern-salon.png",
+    "thumbnail": "assets/images/portfolio/optimized/a-modern-salon-960.webp",
+    "srcset": "assets/images/portfolio/optimized/a-modern-salon-640.webp 640w, assets/images/portfolio/optimized/a-modern-salon-960.webp 960w, assets/images/portfolio/optimized/a-modern-salon-1280.webp 1280w, assets/images/portfolio/optimized/a-modern-salon-1920.webp 1920w, assets/images/portfolio/optimized/a-modern-salon-2560.webp 2560w",
+    "mobilePreview": "assets/images/portfolio/optimized/a-modern-salon-mobile-780.webp"
+  },
+  {
+    "id": "guntupalli-marbles",
+    "name": "Guntupalli Marbles",
+    "type": "Demo project",
+    "category": "Architecture & materials",
+    "url": "https://heroic-bubblegum-b67622.netlify.app/",
+    "description": "A dark, gold-accented showroom concept introduces a Chennai stone yard. Its collections and visit-to-delivery guide help visitors plan what to see before requesting a callback.",
+    "highlights": [
+      "Natural stone collections",
+      "Selection and delivery guide",
+      "Callback form and yard directions"
+    ],
+    "available": true,
+    "verifiedOn": "2026-11-28",
+    "desktop": "assets/images/portfolio/desktop/guntupalli-marbles.png",
+    "mobile": "assets/images/portfolio/mobile/guntupalli-marbles.png",
+    "thumbnail": "assets/images/portfolio/optimized/guntupalli-marbles-960.webp",
+    "srcset": "assets/images/portfolio/optimized/guntupalli-marbles-640.webp 640w, assets/images/portfolio/optimized/guntupalli-marbles-960.webp 960w, assets/images/portfolio/optimized/guntupalli-marbles-1280.webp 1280w, assets/images/portfolio/optimized/guntupalli-marbles-1920.webp 1920w, assets/images/portfolio/optimized/guntupalli-marbles-2560.webp 2560w",
+    "mobilePreview": "assets/images/portfolio/optimized/guntupalli-marbles-mobile-780.webp"
+  }
+]

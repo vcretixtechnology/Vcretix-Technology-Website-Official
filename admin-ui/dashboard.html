@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Studio overview | Vcretix Technology</title>
+    <link rel="icon" href="/assets/images/brand/vcretix-600.png" />
+    <link rel="stylesheet" href="/admin/assets/admin.css" />
+    <script type="module" src="/admin/assets/dashboard.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Skip to workspace</a>
+    <div class="shell">
+      <aside id="rail" aria-label="Administration sidebar">
+        <div class="identity">
+          <img
+            src="/assets/images/brand/vcretix-600.png"
+            alt="Vcretix Technology"
+            width="88"
+            height="52"
+          /><span>Studio admin</span
+          ><button
+            id="close-menu"
+            class="icon-button mobile-only"
+            aria-label="Close navigation"
+          >
+            ×
+          </button>
+        </div>
+        <nav aria-label="Studio administration" id="admin-nav"></nav>
+        <div class="rail-account">
+          <span id="initial" aria-hidden="true">V</span>
+          <div>
+            <strong id="account-name">Administrator</strong
+            ><button type="button" class="text-button" id="signout">
+              Log out
+            </button>
+          </div>
+        </div>
+      </aside>
+      <button
+        id="shade"
+        class="mobile-only"
+        aria-label="Close navigation"
+        hidden
+      ></button>
+      <div class="workspace-shell">
+        <header class="toolbar">
+          <button
+            id="open-menu"
+            class="icon-button mobile-only"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="rail"
+          >
+            ☰
+          </button>
+          <div class="crumb">
+            Workspace <span aria-hidden="true">/</span>
+            <strong id="current-section">Overview</strong>
+          </div>
+          <a class="external" href="/" target="_blank" rel="noopener"
+            >View website</a
+          >
+        </header>
+        <main id="workspace" tabindex="-1">
+          <div
+            id="notice"
+            class="notice"
+            hidden
+            role="status"
+            aria-live="polite"
+          ></div>
+          <div id="view" aria-busy="true"><p>Loading your workspace…</p></div>
+        </main>
+      </div>
+    </div>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow" id="editor-kind"></p>
+          <h2 id="editor-title">Edit record</h2>
+        </div>
+        <button
+          type="button"
+          class="icon-button"
+          aria-label="Close editor"
+          data-dismiss
+        >
+          ×
+        </button>
+      </div>
+      <div class="dialog-body" id="editor-body"></div>
+    </dialog>
+    <dialog id="preview" class="preview-dialog" aria-labelledby="preview-title">
+      <div class="dialog-head">
+        <h2 id="preview-title">Preview</h2>
+        <button class="icon-button" aria-label="Close preview" data-dismiss>
+          ×
+        </button>
+      </div>
+      <div id="preview-body"></div>
+    </dialog>
+    <dialog id="confirm" class="small-dialog" aria-labelledby="confirm-title">
+      <form method="dialog">
+        <h2 id="confirm-title">Confirm action</h2>
+        <p id="confirm-detail"></p>
+        <div class="actions">
+          <button value="no" autofocus>Cancel</button
+          ><button id="confirm-action" class="primary" value="yes">
+            Confirm
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <noscript>Enable JavaScript to use the studio dashboard.</noscript>
+  </body>
+</html>

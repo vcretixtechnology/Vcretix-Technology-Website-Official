@@ -6,7 +6,7 @@ const endpoint=base+"/functions/v1/cms";
 const tokenKey="vcretix-admin-access";
 const recoveryKey="vcretix-recovery-access";
 const recovery=new URLSearchParams(location.hash.slice(1));
-if(recovery.get("type")==="recovery" && recovery.get("access_token")){
+if(["recovery","invite"].includes(recovery.get("type")) && recovery.get("access_token")){
   sessionStorage.setItem(recoveryKey,recovery.get("access_token"));
   history.replaceState(null,"",location.pathname+"?mode=reset");
 }

@@ -7,3 +7,8 @@ entrypoint = "./functions/enquiry/index.ts"
 [functions.cms]
 verify_jwt = false
 entrypoint = "./functions/cms/index.ts"
+[auth]
+site_url = "https://vcretixtechnology.github.io/Vcretix-Technology-Website-Official/"
+additional_redirect_urls = ["https://vcretixtechnology.github.io/Vcretix-Technology-Website-Official/admin/login.html?mode=reset"]
+enable_signup = false
+minimum_password_length = 12

@@ -5,6 +5,7 @@ try {
   if (result.ok) {
     const data=await result.json();
     const rendered=new DOMParser().parseFromString(data.html,"text/html");
+    for (const link of rendered.querySelectorAll('a[href="index.html"]')) link.setAttribute("href","./");
     for(const selector of ["main","footer"]) {
       const next=rendered.querySelector(selector), current=document.querySelector(selector);
       if(!next||!current)continue;

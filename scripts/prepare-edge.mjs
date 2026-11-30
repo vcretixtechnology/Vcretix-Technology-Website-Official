@@ -23,6 +23,43 @@ await transform("server/cms/repository.js","repository.js",s=>s
 await transform("server/cms/render.js","render.js",s=>s.replace("from 'cheerio'","from 'npm:cheerio@1.2.0'")
   .replace("../../scripts/layout.mjs","./layout.mjs").replace(/^import \{mediaUrl\}.*\n/m,"")
   .replace("m.source==='bundled'?'/'+m.variants[key].key:mediaUrl(m.id,key)","m.urls[key]"));
+const indexable=pages.filter(page=>!["404","thank-you"].includes(page));
+const canonicalUrl=(page,base)=>new URL(page==="index"?"":page+".html",base).href;
+
+function addSearchMetadata($,page,base){
+  const indexed=indexable.includes(page);
+  const canonical=canonicalUrl(page,base);
+  const image=new URL("assets/images/brand/vcretix-1200.png",base).href;
+  const title=$("title").text();
+  const description=$('meta[name="description"]').attr("content");
+  const meta=(attribute,key,value)=>{
+    const selector="meta["+attribute+'="'+key+'"]';
+    const element=$(selector);
+    if(element.length) element.attr("content",value);
+    else $("head").append($("<meta>").attr(attribute,key).attr("content",value));
+  };
+  $('a[href="index.html"]').attr("href","./");
+  if(indexed){
+    $('link[rel="canonical"]').remove();
+    $("head").append($("<link>").attr("rel","canonical").attr("href",canonical));
+    meta("property","og:url",canonical);
+    meta("property","og:locale","en_IN");
+    meta("property","og:image",image);
+    meta("property","og:image:alt","Vcretix Technology logo");
+    meta("name","twitter:card","summary");
+    meta("name","twitter:title",title);
+    meta("name","twitter:description",description);
+    meta("name","twitter:image",image);
+    meta("name","twitter:image:alt","Vcretix Technology logo");
+  }
+  const organization=$('script[type="application/ld+json"]');
+  if(page==="index"){
+    const data=JSON.parse(organization.text());
+    Object.assign(data,{url:base.href,logo:image,description});
+    organization.text(JSON.stringify(data).replace(/</g,"\\u003c"));
+  }else organization.remove();
+}
+
 const projectUrl=process.env.VCRETIX_SUPABASE_URL;
 if(projectUrl){
   const url=new URL(projectUrl);
@@ -75,11 +112,10 @@ if(projectUrl){
     if(page==="portfolio")$(".case-list,.filters").empty();
     if(page==="index")$(".feature-grid").empty();
     $("head").append('<meta name="vcretix-enquiry-endpoint" content="'+url.origin+'/functions/v1/enquiry"><script type="module" src="js/edge-content.js"></script>');
-    if(page!=="404"&&page!=="thank-you")$("head").append('<link rel="canonical" href="'+new URL(page==="index"?"":page+".html",base).href+'">');
+    addSearchMetadata($,page,base);
     await writeFile("public/"+page+".html",$.html());
   }
-  const indexable=pages.filter(page=>!["404","thank-you"].includes(page));
   await writeFile("public/sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+
-    indexable.map(page=>"<url><loc>"+new URL(page==="index"?"":page+".html",base).href+"</loc></url>").join("")+"</urlset>\n");
+    indexable.map(page=>"<url><loc>"+canonicalUrl(page,base)+"</loc></url>").join("")+"</urlset>\n");
   await writeFile("public/robots.txt","User-agent: *\nDisallow: "+base.pathname+"admin/\nSitemap: "+new URL("sitemap.xml",base).href+"\n");
 }

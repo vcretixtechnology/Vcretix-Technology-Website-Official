@@ -103,8 +103,8 @@ const cards = services
   .join("");
 await page(
   "index",
-  "You Dream. We Create.",
-  "A design and technology studio building websites, applications and custom software for businesses. Explore our services and client work.",
+  "Web Development, Apps & Custom Software",
+  "Vcretix Technology designs and builds business websites, applications and custom software. Explore our services and see examples of our work.",
   `
 <div class="wrap"><section class="hero"><div class="hero-copy">${label("Technology studio · Est. 2024")}<h1>You Dream.<br><em>We Create.</em></h1><p>We transform ambitious ideas into powerful digital experiences through innovative technology, thoughtful design and reliable development.</p><div class="actions">${btn("portfolio.html", "Explore Our Work")}${btn("contact.html", "Start Your Project", "outline")}</div></div>${heroArt}</section>
 <div class="discipline"><span>Our practice</span><div>Strategy <i>/</i> Design <i>/</i> Development</div></div>
@@ -118,8 +118,8 @@ const head = (eyebrow, h1, desc) =>
   `<header class="page-head">${label(eyebrow)}<h1>${h1}</h1><p>${desc}</p></header>`;
 await page(
   "services",
-  "Services",
-  "Explore website, application, custom software, billing, AI and branding services tailored to your project.",
+  "Web, App & Software Development Services",
+  "Explore website design and development, mobile apps, custom software, billing systems, AI automation and branding for your business.",
   `<div class="wrap">${head("Services", "Our capabilities.", "From a first website to the tools behind your operations, we design and develop around the people who will use them.")}<div class="catalog">${services.map((s) => `<article class="service-detail" id="${s.id}"><div class="svc-heading"><div class="svc-icon">${icon(s.icon, 36)}</div><h2>${s.name}</h2></div><div><p class="lede">${s.detail}</p><ul class="scope">${s.scope.map((x) => `<li>${x}</li>`).join("")}</ul>${btn("contact.html?service=" + s.id + "#enquiry", "Discuss Your Project", "outline")}</div></article>`).join("")}</div></div>${cta()}`,
 );
 const tags = [
@@ -142,14 +142,14 @@ const cases = projects
   .join("");
 await page(
   "portfolio",
-  "Portfolio",
-  "Explore completed client websites and independent demo projects through verified live links and desktop and mobile previews.",
+  "Website Development Portfolio",
+  "Browse Vcretix Technology’s client websites and studio demos. See live projects and desktop and mobile previews.",
   `<div class="wrap">${head("Portfolio", "Our work.", "Explore client websites and studio demos. Open a preview to see how each experience translates from desktop to mobile.")}<div class="filters" hidden role="group" aria-label="Filter projects">${chips}</div><p class="sr" role="status" id="filter-count"></p><div class="case-list">${cases}</div></div><dialog class="viewer" aria-labelledby="preview-title"><header><h2 id="preview-title">Project preview</h2><button class="close" aria-label="Close preview">×</button></header><div class="viewer-scroll"><img alt=""></div></dialog>${cta()}`,
 );
 await page(
   "about",
-  "About Us",
-  "Meet founders Dhanush Kumar and Sai Purushothaman and discover the philosophy, mission and values of Vcretix Technology.",
+  "About the Technology Studio",
+  "Meet the founders of Vcretix Technology and learn how the studio approaches website design, software development and long-term collaboration.",
   `<div class="wrap"><div class="about-head">${head("About the studio · Est. 2024", "Turning Ideas Into Digital Reality.", "Vcretix Technology was founded in 2024 with a vision to transform ideas into meaningful digital solutions.")}<div class="identity">${mark("large")}</div></div><section class="split section ruled">${label("Our philosophy")}<div><h2>You Dream.<br>We Create.</h2><p class="lede">Every successful digital product begins with a dream. Our clients imagine what a better experience could look like. Our work gives that idea a form people can use.</p><p>We believe technology should empower businesses, simplify operations and create opportunities for growth. Through creativity, thoughtful design and reliable development, we help businesses bring their digital ambitions to life.</p></div></section><section class="section ruled"><div class="section-head"><div>${label("Leadership")}<h2>Founding team.</h2></div></div><div class="founders">${[
     ["DK", "Dhanush Kumar", "Founder"],
     ["SP", "Sai Purushothaman", "Co-Founder"],
@@ -238,8 +238,8 @@ const fields = [
 ].join("");
 await page(
   "contact",
-  "Contact",
-  "Start a project with Vcretix Technology. Share your requirements or contact the studio by phone, email or WhatsApp.",
+  "Contact & Project Enquiries",
+  "Send Vcretix Technology a project enquiry for your website, app or software. Reach the studio through the contact form, phone, email or WhatsApp.",
   `<div class="wrap">${head("Project enquiries", "Start a conversation.", "Tell us about the idea, the people it serves and the change you want to make.")}<div class="contact-grid"><aside class="contact-aside">${mark()}<h2>Contact the studio</h2><p>For a quick question or a first conversation, reach us directly.</p><div><span>Email</span><a href="mailto:vcretixtechnology@gmail.com">vcretixtechnology@gmail.com</a></div><div><span>Phone</span><a href="tel:+919791005381">+91 9791005381</a></div><a class="text-link" href="${wa}">Connect on WhatsApp</a></aside><section id="enquiry"><h2>Project enquiry</h2><p>Fields marked * are required.</p><form method="post" action="/api/contact" class="form-grid">${fields}<label class="trap" aria-hidden="true">Leave this field empty<input name="fax" tabindex="-1" autocomplete="off"></label><p class="wide fine">We use these details to respond to your enquiry. Read our <a href="privacy.html">privacy policy</a>.</p><div class="wide"><button type="submit" class="button solid">Send Enquiry</button><p id="form-status" role="status" aria-live="polite"></p><a class="text-link" id="form-alt" hidden href="${wa}">Continue on WhatsApp</a></div></form></section></div></div>`,
 );
 await page(

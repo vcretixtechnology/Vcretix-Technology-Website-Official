@@ -3,3 +3,7 @@ project_id = "vcretix-technology-production"
 [functions.enquiry]
 verify_jwt = false
 entrypoint = "./functions/enquiry/index.ts"
+
+[functions.cms]
+verify_jwt = false
+entrypoint = "./functions/cms/index.ts"

@@ -5,3 +5,6 @@ playwright-report/
 reports/local/
 
 .vcretix-data/
+
+supabase/.temp/
+supabase/functions/cms/generated/

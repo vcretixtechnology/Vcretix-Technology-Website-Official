@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /Vcretix-Technology-Website-Official/admin/
+Sitemap: https://vcretixtechnology.github.io/Vcretix-Technology-Website-Official/sitemap.xml

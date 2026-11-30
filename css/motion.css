@@ -1,0 +1,398 @@
+#brand-intro:not([open]) {
+  display: none;
+}
+
+#brand-intro[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #fff;
+  color: #111;
+  animation: intro-curtain 3.6s both;
+}
+
+#brand-intro::backdrop {
+  background: transparent;
+}
+
+html.brand-intro-open,
+html.brand-intro-open body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.intro-skip {
+  position: absolute;
+  z-index: 1;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(var(--gutter), env(safe-area-inset-right));
+  min-height: 44px;
+  padding: 0.65rem 0.25rem;
+  border: 0;
+  background: transparent;
+  color: #383a36;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.intro-stage {
+  position: relative;
+  display: grid;
+  width: min(100%, 75rem);
+  place-items: center;
+  isolation: isolate;
+}
+
+.intro-lines {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 110%;
+  color: #777a73;
+  opacity: 0.85;
+}
+
+.intro-lines path {
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-line 2.5s cubic-bezier(0.22, 0.74, 0.24, 1) both;
+}
+
+.intro-lines path:nth-child(n + 3) {
+  animation-delay: 0.12s;
+}
+
+.intro-identity {
+  display: grid;
+  justify-items: center;
+}
+
+.intro-mark {
+  width: min(96vw, 54rem, 119vh);
+  aspect-ratio: 2400 / 1412;
+  position: relative;
+  animation: intro-logo 1.55s 0.2s cubic-bezier(0.42, 0, 0.25, 1) both;
+}
+
+.intro-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.intro-motto {
+  display: flex;
+  gap: 0.32em;
+  justify-content: center;
+  font: 500 clamp(1.05rem, 2.25vw, 1.75rem)/1.3 var(--head);
+  letter-spacing: -0.045em;
+  color: #252622;
+  overflow: hidden;
+}
+
+.intro-motto span {
+  display: inline-block;
+  animation: intro-word 0.52s 1.55s cubic-bezier(0.17, 0.73, 0.24, 1) both;
+}
+
+.intro-motto span:last-child {
+  animation-delay: 2.02s;
+}
+
+.intro-track {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: #232421;
+  transform-origin: left;
+  animation: intro-progress 3.05s cubic-bezier(0.3, 0.3, 0.34, 1) both;
+}
+
+@keyframes intro-curtain {
+  0%,
+  78% {
+    clip-path: inset(0);
+  }
+  100% {
+    clip-path: inset(0 0 100%);
+  }
+}
+@keyframes intro-logo {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.25;
+    transform: translate(-22%, 20%) scale(0.6);
+  }
+  64% {
+    clip-path: inset(0 25% 0 0);
+    opacity: 1;
+  }
+  82% {
+    clip-path: inset(0);
+    transform: translate(0, -3%) scale(1.07);
+  }
+  100% {
+    clip-path: inset(0);
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-line {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  60% {
+    stroke-dashoffset: 0;
+    opacity: 0.75;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.3;
+  }
+}
+@keyframes intro-word {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-intro-open:not(.intro-handoff) .hero-copy > * {
+    animation: none;
+  }
+  .intro-handoff .hero-copy > * {
+    animation: motion-rise 0.56s ease-out both;
+  }
+  .intro-handoff .hero-copy p {
+    animation-delay: 0.07s;
+  }
+  .intro-handoff .hero-copy .actions {
+    animation-delay: 0.13s;
+  }
+  [data-motion="false"] .hero-copy > * {
+    animation: none;
+  }
+
+  [data-enter="rise"] {
+    animation: motion-rise 0.54s cubic-bezier(0.2, 0.72, 0.28, 1) backwards;
+  }
+  [data-enter="type"] {
+    animation: motion-type 0.6s cubic-bezier(0.2, 0.72, 0.28, 1) backwards;
+  }
+  [data-enter="image"] {
+    animation: motion-image 0.65s cubic-bezier(0.2, 0.72, 0.28, 1) backwards;
+  }
+  [data-enter="side"] {
+    animation: motion-side 0.5s cubic-bezier(0.2, 0.72, 0.28, 1) backwards;
+  }
+  [data-enter="icon"] {
+    animation: motion-icon 0.52s cubic-bezier(0.2, 0.72, 0.28, 1) backwards;
+  }
+  [data-enter="rule"] {
+    animation: motion-rise 0.5s ease-out backwards;
+  }
+  [data-enter="rule"] .kicker i {
+    transform-origin: left;
+    animation: motion-rule 0.65s ease-out backwards;
+  }
+  [data-lag="1"][data-enter] {
+    animation-delay: 45ms;
+  }
+  [data-lag="2"][data-enter] {
+    animation-delay: 90ms;
+  }
+  [data-lag="3"][data-enter] {
+    animation-delay: 135ms;
+  }
+  .cap-card:hover svg {
+    transform: translateY(-3px) scale(1.045);
+  }
+  .scope li {
+    transition: border-color 0.2s;
+  }
+  .scope li:hover {
+    border-color: #8e9189;
+  }
+  .button:active {
+    transform: translateY(1px);
+  }
+}
+
+@keyframes motion-rise {
+  from {
+    opacity: 0.12;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes motion-type {
+  from {
+    opacity: 0.32;
+    clip-path: inset(0 0 85% 0);
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+@keyframes motion-side {
+  from {
+    opacity: 0.18;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes motion-image {
+  from {
+    opacity: 0.34;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes motion-icon {
+  from {
+    opacity: 0.3;
+    transform: scale(0.89) rotate(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes motion-rule {
+  from {
+    transform: scaleX(0.12);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  [data-enter="side"],
+  [data-enter="type"] {
+    animation-name: motion-rise;
+  }
+  [data-enter] {
+    animation-duration: 0.42s;
+  }
+}
+
+@media (max-height: 480px) {
+  .intro-mark {
+    width: min(75vw, 95vh);
+  }
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.25rem;
+}
+.intro-replay {
+  padding: 0;
+  min-height: 32px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.intro-replay:hover {
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: reduce) {
+  #brand-intro[data-manual][open] {
+    animation: intro-curtain 3.6s both !important;
+  }
+  #brand-intro[data-manual] .intro-mark {
+    animation: intro-logo 1.55s 0.2s cubic-bezier(0.42, 0, 0.25, 1) both !important;
+  }
+  #brand-intro[data-manual] .intro-lines path {
+    animation: intro-line 2.5s both !important;
+  }
+  #brand-intro[data-manual] .intro-motto span {
+    animation: intro-word 0.52s 1.55s both !important;
+  }
+  #brand-intro[data-manual] .intro-motto span:last-child {
+    animation-delay: 2.02s !important;
+  }
+  #brand-intro[data-manual] .intro-track {
+    animation: intro-progress 3.05s both !important;
+  }
+}
+
+.standalone-intro {
+  display: none;
+}
+.standalone-intro:target {
+  display: grid;
+  position: fixed;
+  inset: 0;
+  place-items: center;
+  z-index: 100;
+  background: white;
+  text-align: center;
+  color: #111;
+}
+.standalone-intro img {
+  width: min(90vw, 52rem);
+  height: auto;
+}
+.standalone-intro p {
+  margin: 0 auto 1.5rem;
+  font-size: 1.5rem;
+  color: #111;
+}
+.foot-links .intro-replay-link {
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  color: #111;
+  border: 1px solid #777;
+}
+.standalone-intro:target img {
+  animation: intro-logo 1.55s 0.2s cubic-bezier(0.42, 0, 0.25, 1) both !important;
+}
+.standalone-intro:target p {
+  animation: intro-word 0.6s 1.55s both !important;
+}

@@ -7,6 +7,10 @@ import {
 } from "../data/services.js";
 import { esc, layout, mark, label, icon, btn, cta, wa } from "./layout.mjs";
 const projects = JSON.parse(await readFile("data/projects.json", "utf8"));
+const productionSite =
+  process.env.WORKERS_CI === "1" && process.env.WORKERS_CI_BRANCH === "main"
+    ? "https://vcretixtechnology.online/"
+    : undefined;
 await mkdir("public/assets/fonts", { recursive: true });
 for (const [pkg, alias] of [
   ["manrope", "manrope"],
@@ -23,7 +27,13 @@ for (const [pkg, alias] of [
   );
 }
 async function page(id, title, desc, body) {
-  let html = layout(id, title, desc, body);
+  let html = layout(id, title, desc, body, productionSite);
+  if (productionSite) {
+    html = html.replace(
+      /href="(?:index|(services|portfolio|about|contact|privacy))\.html(?=["?#])/g,
+      (_, page) => 'href="/' + (page || ""),
+    );
+  }
   if (id === "contact" && process.env.VCRETIX_ENQUIRY_ENDPOINT) {
     const endpoint = new URL(process.env.VCRETIX_ENQUIRY_ENDPOINT);
     if (endpoint.protocol !== "https:" || endpoint.username || endpoint.password || endpoint.search || endpoint.hash)
@@ -103,8 +113,8 @@ const cards = services
   .join("");
 await page(
   "index",
-  "Web Development, Apps & Custom Software",
-  "Vcretix Technology designs and builds business websites, applications and custom software. Explore our services and see examples of our work.",
+  "Website, App & Custom Software Development",
+  "Vcretix Technology designs and develops business websites, mobile apps, custom software and automation. Explore our services and see client projects.",
   `
 <div class="wrap"><section class="hero"><div class="hero-copy">${label("Technology studio · Est. 2024")}<h1>You Dream.<br><em>We Create.</em></h1><p>We transform ambitious ideas into powerful digital experiences through innovative technology, thoughtful design and reliable development.</p><div class="actions">${btn("portfolio.html", "Explore Our Work")}${btn("contact.html", "Start Your Project", "outline")}</div></div>${heroArt}</section>
 <div class="discipline"><span>Our practice</span><div>Strategy <i>/</i> Design <i>/</i> Development</div></div>

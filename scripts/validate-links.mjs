@@ -15,7 +15,8 @@ for (const [page, html] of cache) {
     for (const value of values) {
       const url = new URL(value, "http://local/" + page);
       if (url.origin !== "http://local") continue;
-      const name = decodeURIComponent(url.pathname.slice(1)) || "index.html";
+      const path = decodeURIComponent(url.pathname.slice(1)) || "index.html";
+      const name = cache.has(path + ".html") ? path + ".html" : path;
       try {
         await access(resolve(root, name));
         if (

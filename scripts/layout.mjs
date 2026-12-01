@@ -7,6 +7,7 @@ export const esc = (value) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
 export const logo = "assets/images/brand/vcretix.png";
+const instagram = "https://www.instagram.com/vcretix_technology/";
 export const wa =
   "https://wa.me/919791005381?text=" +
   encodeURIComponent(
@@ -43,29 +44,48 @@ export const btn = (url, txt, kind = "solid") =>
 export function cta() {
   return `<section class="cta"><div class="wrap cta-body"><div>${label("Project enquiries")}<h2>Have an idea?<br>Let’s bring it to life.</h2><p>Tell us what you envision. Together, we can create a digital solution designed around your goals.</p></div><div class="actions">${btn("contact.html", "Start Your Project", "light")}${btn(wa, "Connect on WhatsApp", "outline-light")}</div></div></section>`;
 }
-export function layout(id, title, description, content) {
+export function layout(id, title, description, content, site) {
   const navLinks = links
     .map(
       ([url, name]) =>
         `<a href="${url}.html" ${url === id ? 'aria-current="page"' : ""}>${name}</a>`,
     )
     .join("");
-  const structured = JSON.stringify({
+  const noindex = ["404", "thank-you"].includes(id);
+  const pageUrl = site && new URL(id === "index" ? "/" : "/" + id, site).href;
+  const shareImage = site ? new URL("assets/images/brand/vcretix-1200.png", site).href : logo;
+  const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Vcretix Technology",
     foundingDate: "2024",
     email: "vcretixtechnology@gmail.com",
     telephone: "+919791005381",
-    logo,
-  });
+    logo: shareImage,
+    ...(site && { url: site, alternateName: "Vcretix", sameAs: [instagram] }),
+  };
+  const structured = (data) =>
+    '<script type="application/ld+json">' + JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>";
+  const identity = !site || id === "index" ? structured(organization) : "";
+  const siteName = site && id === "index"
+    ? structured({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        url: site,
+        name: "Vcretix Technology",
+        alternateName: "Vcretix",
+      })
+    : "";
+  const pageMeta = site && !noindex
+    ? `<link rel="canonical" href="${pageUrl}"><meta property="og:url" content="${pageUrl}"><meta property="og:image:alt" content="Vcretix Technology logo">`
+    : "<!-- production-meta -->";
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${title} | Vcretix Technology</title><meta name="description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Vcretix Technology"><meta property="og:title" content="${esc(title)} | Vcretix Technology"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${logo}"><!-- production-meta -->
-${["404", "thank-you"].includes(id) ? '<meta name="robots" content="noindex,follow">' : ""}
-<script type="application/ld+json">${structured}</script><link rel="icon" href="assets/images/brand/vcretix-600.png"><link rel="preload" href="assets/fonts/space.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/motion.css?v=4">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${esc(title)} | Vcretix Technology</title><meta name="description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Vcretix Technology"><meta property="og:title" content="${esc(title)} | Vcretix Technology"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${shareImage}">${pageMeta}
+${noindex ? '<meta name="robots" content="noindex,follow">' : ""}
+${identity}${siteName}<link rel="icon" href="assets/images/brand/vcretix-600.png"><link rel="preload" href="assets/fonts/space.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/motion.css?v=4">
 <script defer src="js/main.js?v=4"></script>${["contact", "portfolio", "thank-you"].includes(id) ? `<script defer src="js/${id}.js"></script>` : ""}</head><body data-page="${id}" data-intro="true" data-motion="true">${links.some(([url]) => url === id) ? introMarkup() : ""}<a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-inner"><a class="home-mark" href="index.html" aria-label="Vcretix Technology home">${mark()}</a><nav aria-label="Main navigation" class="desk-nav">${navLinks}</nav><a class="button solid talk" href="contact.html#enquiry">${icon("talk", 17)} Let’s Talk</a><button class="menu-toggle" hidden type="button" aria-haspopup="dialog" aria-controls="mobnav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button></div></header><dialog id="mobnav" class="menu" aria-label="Site navigation"><div class="menu-top">${mark()}<button type="button" class="close" aria-label="Close navigation">×</button></div><nav aria-label="Mobile navigation">${navLinks}</nav>${btn("contact.html#enquiry", "Let’s Talk")}</dialog>
 <main id="main">${content}</main>
-<footer><div class="wrap"><div class="foot-grid"><div><a href="index.html" aria-label="Vcretix Technology home">${mark()}</a><h3>You Dream. We Create.</h3><p>Design and development for businesses bringing new digital products to life.</p></div><div><h3>Studio</h3>${navLinks}</div><div><h3>Capabilities</h3>${services.map((s) => `<a href="services.html#${s.id}">${s.name}</a>`).join("")}</div><div><h3>Contact</h3><a href="tel:+919791005381">+91 9791005381</a><a href="mailto:vcretixtechnology@gmail.com">vcretixtechnology@gmail.com</a><a href="${wa}">WhatsApp</a><a href="https://www.instagram.com/vcretix_technology/">Instagram</a></div></div><div class="foot-end"><span>© <span data-year>2026</span> Vcretix Technology. All rights reserved.</span><div class="foot-links">${links.some(([url]) => url === id) ? '<a class="button outline intro-replay-link" data-replay-intro href="#studio-intro">Replay logo intro</a>' : ""}<a href="privacy.html">Privacy Policy</a></div></div></div></footer>
+<footer><div class="wrap"><div class="foot-grid"><div><a href="index.html" aria-label="Vcretix Technology home">${mark()}</a><h3>You Dream. We Create.</h3><p>Design and development for businesses bringing new digital products to life.</p></div><div><h3>Studio</h3>${navLinks}</div><div><h3>Capabilities</h3>${services.map((s) => `<a href="services.html#${s.id}">${s.name}</a>`).join("")}</div><div><h3>Contact</h3><a href="tel:+919791005381">+91 9791005381</a><a href="mailto:vcretixtechnology@gmail.com">vcretixtechnology@gmail.com</a><a href="${wa}">WhatsApp</a><a href="${instagram}">Instagram</a></div></div><div class="foot-end"><span>© <span data-year>2026</span> Vcretix Technology. All rights reserved.</span><div class="foot-links">${links.some(([url]) => url === id) ? '<a class="button outline intro-replay-link" data-replay-intro href="#studio-intro">Replay logo intro</a>' : ""}<a href="privacy.html">Privacy Policy</a></div></div></div></footer>
 ${links.some(([url]) => url === id) ? `<a class="float-wa" aria-label="Discuss a project on WhatsApp" href="${wa}">${icon("wa", 26)}</a>` : ""}</body></html>`;
 }

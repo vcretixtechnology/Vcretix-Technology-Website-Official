@@ -52,6 +52,9 @@ export function layout(id, title, description, content, site) {
     )
     .join("");
   const noindex = ["404", "thank-you"].includes(id);
+  const pageTitle = id === "index"
+    ? "Vcretix Technology | " + title
+    : title + " | Vcretix Technology";
   const pageUrl = site && new URL(id === "index" ? "/" : "/" + id, site).href;
   const shareImage = site ? new URL("assets/images/brand/vcretix-1200.png", site).href : logo;
   const organization = {
@@ -62,7 +65,7 @@ export function layout(id, title, description, content, site) {
     email: "vcretixtechnology@gmail.com",
     telephone: "+919791005381",
     logo: shareImage,
-    ...(site && { url: site, alternateName: "Vcretix", sameAs: [instagram] }),
+    ...(site && { "@id": site + "#organization", url: site, alternateName: "Vcretix", sameAs: [instagram] }),
   };
   const structured = (data) =>
     '<script type="application/ld+json">' + JSON.stringify(data).replaceAll("<", "\\u003c") + "</script>";
@@ -72,15 +75,16 @@ export function layout(id, title, description, content, site) {
         "@context": "https://schema.org",
         "@type": "WebSite",
         url: site,
+        publisher: { "@id": site + "#organization" },
         name: "Vcretix Technology",
         alternateName: "Vcretix",
       })
     : "";
   const pageMeta = site && !noindex
-    ? `<link rel="canonical" href="${pageUrl}"><meta property="og:url" content="${pageUrl}"><meta property="og:image:alt" content="Vcretix Technology logo">`
+    ? `<link rel="canonical" href="${pageUrl}"><meta property="og:url" content="${pageUrl}"><meta property="og:image:alt" content="Vcretix Technology logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image:alt" content="Vcretix Technology logo">`
     : "<!-- production-meta -->";
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${esc(title)} | Vcretix Technology</title><meta name="description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Vcretix Technology"><meta property="og:title" content="${esc(title)} | Vcretix Technology"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${shareImage}">${pageMeta}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${esc(pageTitle)}</title><meta name="description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Vcretix Technology"><meta property="og:title" content="${esc(pageTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${shareImage}">${pageMeta}
 ${noindex ? '<meta name="robots" content="noindex,follow">' : ""}
 ${identity}${siteName}<link rel="icon" href="assets/images/brand/vcretix-600.png"><link rel="preload" href="assets/fonts/space.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/motion.css?v=4">
 <script defer src="js/main.js?v=4"></script>${["contact", "portfolio", "thank-you"].includes(id) ? `<script defer src="js/${id}.js"></script>` : ""}</head><body data-page="${id}" data-intro="true" data-motion="true">${links.some(([url]) => url === id) ? introMarkup() : ""}<a class="skip" href="#main">Skip to content</a>
